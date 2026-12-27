@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" class="gx-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GI Desk — Gurukul Intelligence</title>
+  <meta name="description" content="GI Desk is Shree Swaminarayan Gurukul International School's conversational guide for Gurukul Intelligence, the Shree Swaminarayan Sampraday, and the Gurukul organisation since 1948." />
+  <link rel="icon" type="image/png" href="gi-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell sidebar-collapsed">
+    <!-- Floating Drawer Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sleek Floating Frosted-Glass Drawer -->
+    <aside id="sidebar" class="sidebar" aria-label="Topics and saved conversations">
+      <div class="sidebar-head">
+        <a class="brand" href="#top" id="brandHome" aria-label="GI Desk home">
+          <span class="brand-mark logo-tile" aria-hidden="true">
+            <img src="gi-logo.png" alt="Gurukul Intelligence" class="gi-logo-img" />
+          </span>
+          <span class="brand-text">
+            <strong>GI <span class="spec-text">Desk</span></strong>
+            <small>Gurukul Intelligence</small>
+          </span>
+        </a>
+
+        <button id="sidebarToggle" class="icon-btn sidebar-collapse-btn" type="button" aria-label="Close drawer" aria-expanded="false" aria-controls="sidebar" title="Close drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+
+        <button id="mobileSidebarClose" class="icon-btn mobile-close-btn" type="button" aria-label="Close drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <button id="newChatBtn" class="new-chat-btn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New dialogue</span>
+      </button>
+
+      <div class="sidebar-scroll">
+        <section class="sidebar-section" aria-label="Explore topics">
+          <p class="sidebar-label">Explore Topics</p>
+          <div class="topic-list">
+            <button class="topic-btn" type="button" data-prompt="Give me an overview of all 9 Gurukul Intelligence modules and how they connect.">
+              <span class="topic-ico ico-blue" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </span>
+              <span>All 9 Modules</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="How does a GI Class lesson run on a 75-inch smart panel? Walk me through Hook, Do, Connect, Value, and Recap.">
+              <span class="topic-ico ico-blue" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              </span>
+              <span>GI Class</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="How does GI Exam keep question papers fair, concept-focused, and sealed until exam day?">
+              <span class="topic-ico ico-violet" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              </span>
+              <span>Exams &amp; Fairness</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="How does GI Evaluation read handwritten answer scripts, and what role does the teacher play?">
+              <span class="topic-ico ico-rose" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+              </span>
+              <span>Handwritten Evaluation</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="What does GI Analysis show differently for students versus parents?">
+              <span class="topic-ico ico-amber" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 19v-5M12 19V9M19 19V5"/></svg>
+              </span>
+              <span>Analysis &amp; Gaps</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="What is inside the GI Result annual learning booklet?">
+              <span class="topic-ico ico-emerald" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              </span>
+              <span>GI Result Booklet</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="Tell me about GI Verse (coming soon) and GI Memories (new).">
+              <span class="topic-ico ico-indigo" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg>
+              </span>
+              <span>GI Verse &amp; Memories</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="Explain Vidya, Sadvidya, and Brahmavidya and the Sanskrit quotes guiding Gurukul Intelligence.">
+              <span class="topic-ico ico-maroon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+              </span>
+              <span>Vidya &middot; Sadvidya &middot; Brahmavidya</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="Tell me about the Shree Swaminarayan Sampraday — Bhagwan Swaminarayan, scriptures, Panch Vartman, Gadis, and Nand Santos.">
+              <span class="topic-ico ico-maroon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 5 5.5.8-4 3.9 1 5.5L12 14.6 7 17.2l1-5.5-4-3.9 5.5-.8L12 2z"/></svg>
+              </span>
+              <span>Swaminarayan Sampraday</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="Tell me about the history, founder, leadership, Sadvidya magazine, hospital, gaushala, branches, and seva of Shree Swaminarayan Gurukul.">
+              <span class="topic-ico ico-amber" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-5h6v5"/></svg>
+              </span>
+              <span>About Gurukul</span>
+            </button>
+
+            <button class="topic-btn" type="button" data-prompt="Are there extra fees for Gurukul Intelligence? How do admissions and grades 3 to 9 work?">
+              <span class="topic-ico ico-teal" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+              </span>
+              <span>Admissions &amp; Fees</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="sidebar-section history-section" aria-label="Recent conversations">
+          <p class="sidebar-label">Recent Dialogues</p>
+          <div id="historyList" class="history-list">
+            <p class="history-empty">Your conversations will appear here.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="timelineOpenBtn" class="util-btn" type="button" style="margin-bottom:8px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M6 12a2 2 0 1 0 0 .01M12 12a2 2 0 1 0 0 .01M18 12a2 2 0 1 0 0 .01"/><path d="M6 7v3M12 14v3M18 7v3"/></svg>
+          <span>Timeline (1781&ndash;2026)</span>
+        </button>
+        <button id="settingsBtn" class="util-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Preferences</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Full-Bleed Editorial Canvas -->
+    <main id="top" class="chat-main">
+      <!-- Neural Circuit Gradient Background + Sacred Geometry + Fine Film Grain -->
+      <div class="ambient-canvas studio-bg" aria-hidden="true">
+        <div class="studio-glow orange"></div>
+        <div class="studio-glow pink"></div>
+        <div class="studio-glow purple"></div>
+        <div class="studio-glow blue"></div>
+        <canvas id="neural-canvas"></canvas>
+        <svg class="ambient-mandala" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mandalaGrad" x1="0" y1="0" x2="800" y2="800" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0A7CFF"/>
+              <stop offset="35%" stop-color="#9B3FD6"/>
+              <stop offset="70%" stop-color="#E8204E"/>
+              <stop offset="100%" stop-color="#E57300"/>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#mandalaGrad)" stroke-width="1" opacity="0.9">
+            <circle cx="400" cy="400" r="140"/>
+            <circle cx="400" cy="400" r="220" stroke-dasharray="4 8"/>
+            <circle cx="400" cy="400" r="300"/>
+            <circle cx="400" cy="400" r="375" stroke-dasharray="2 10"/>
+            <g opacity="0.72">
+              <ellipse cx="400" cy="200" rx="46" ry="120"/>
+              <ellipse cx="400" cy="600" rx="46" ry="120"/>
+              <ellipse cx="200" cy="400" rx="120" ry="46"/>
+              <ellipse cx="600" cy="400" rx="120" ry="46"/>
+              <ellipse cx="400" cy="200" rx="46" ry="120" transform="rotate(45 400 400)"/>
+              <ellipse cx="400" cy="200" rx="46" ry="120" transform="rotate(135 400 400)"/>
+              <ellipse cx="400" cy="200" rx="46" ry="120" transform="rotate(225 400 400)"/>
+              <ellipse cx="400" cy="200" rx="46" ry="120" transform="rotate(315 400 400)"/>
+            </g>
+            <g opacity="0.5">
+              <polygon points="400,100 660,250 660,550 400,700 140,550 140,250"/>
+              <polygon points="400,100 660,250 660,550 400,700 140,550 140,250" transform="rotate(30 400 400)"/>
+            </g>
+          </g>
+        </svg>
+        <div class="ambient-motes">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <span class="ambient-vignette"></span>
+        <span class="ambient-grain"></span>
+      </div>
+
+      <!-- Minimal Floating Top Bar -->
+      <header class="chat-topbar">
+        <span class="topbar-shimmer" aria-hidden="true"></span>
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg>
+          </button>
+          <button id="sidebarExpandBtn" class="icon-btn sidebar-expand-btn" type="button" aria-label="Open topics & history" aria-controls="sidebar" title="Topics & history">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg>
+          </button>
+
+          <a class="top-brand" href="#top" id="brandHomeTop" aria-label="GI Desk home">
+            <span class="top-brand-logo" aria-hidden="true">
+              <img src="gi-logo.png" alt="" class="gi-logo-img" />
+            </span>
+            <span class="top-brand-word">GI <span class="spec-text">Desk</span></span>
+          </a>
+
+          <span class="topbar-sep" aria-hidden="true"></span>
+          <span id="activeChatTitle" class="chat-title">GI Desk</span>
+        </div>
+
+        <nav class="topbar-right" aria-label="Workspace actions">
+          <div id="langSwitch" class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" title="English">EN</button>
+            <button type="button" class="lang-btn" data-lang="gu" aria-pressed="false" title="ગુજરાતી">ગુ</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" title="हिन्दी">हि</button>
+            <button type="button" class="lang-btn" data-lang="kn" aria-pressed="false" title="ಕನ್ನಡ">ಕ</button>
+          </div>
+
+          <button id="cmdKBtn" class="topbar-pill" type="button" aria-label="Quick jump" title="Quick jump (Ctrl/Cmd+K)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <span class="hide-compact">Search</span>
+            <kbd class="kbd-hint">&#8984;K</kbd>
+          </button>
+
+          <button id="canvasToggleBtn" class="topbar-pill conv-only-action" type="button" aria-label="Toggle live canvas" aria-expanded="false" aria-controls="duetCanvas" title="Toggle live visual canvas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M14 3v18"/></svg>
+            <span class="hide-compact">Canvas</span>
+          </button>
+
+          <button id="exportChatBtn" class="icon-btn conv-only-action" type="button" aria-label="Export transcript" title="Export transcript (.md)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          </button>
+
+          <button id="clearChatBtn" class="icon-btn conv-only-action" type="button" aria-label="New conversation" title="Clear conversation">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Switch light / dark theme">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+
+          <a class="topbar-org hide-xs" href="https://gurukul.org" target="_blank" rel="noopener">gurukul.org &#8599;</a>
+        </nav>
+      </header>
+
+      <!-- Centered Hero Stage / Scrollable Thread -->
+      <div class="stage-viewport">
+        <!-- Welcome Identity Header (above centered composer) -->
+        <div id="welcomeState" class="welcome-state">
+          <div class="welcome-emblem-wrap" aria-hidden="true">
+            <div class="emblem-bloom"></div>
+            <div class="emblem-plinth plinth-outer"></div>
+            <div class="emblem-plinth plinth-inner"></div>
+            <div class="welcome-mark">
+              <img src="gi-logo.png" alt="Gurukul Intelligence" class="gi-logo-img" />
+            </div>
+          </div>
+
+          <p id="welcomeKicker" class="welcome-kicker">
+            <span>Jay Swaminarayan</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span>Shree Swaminarayan Gurukul</span>
+          </p>
+
+          <h1 class="welcome-title">
+            Dialogue with<br />
+            <span class="serif spec-text">Gurukul Intelligence.</span>
+          </h1>
+        </div>
+
+        <!-- Scrollable Conversation Log (hidden on welcome until first message) -->
+        <section id="chatThread" class="chat-thread" aria-label="Conversation">
+          <div class="thread-inner">
+            <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+          </div>
+        </section>
+
+        <!-- Sculptural Glass Composer (Hero centerpiece on welcome, pinned dock in chat) -->
+        <div class="composer-dock">
+          <button id="scrollToBottomBtn" class="scroll-bottom-btn" type="button" hidden aria-label="Scroll to latest message" title="Scroll to latest">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </button>
+
+          <form id="chatForm" class="composer-form" novalidate>
+            <div class="composer-box">
+              <label for="promptInput" class="sr-only">Ask GI Desk</label>
+              <textarea
+                id="promptInput"
+                class="composer-input"
+                rows="1"
+                placeholder="Ask GI Desk anything…"
+                autocomplete="off"
+              ></textarea>
+
+              <div class="composer-actions">
+                <button id="stopBtn" class="composer-stop" type="button" hidden aria-label="Stop response" title="Stop generating">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                </button>
+                <button id="sendBtn" class="composer-send" type="submit" aria-label="Send message" title="Send (Enter)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <p class="composer-note">Enter to send &middot; Shift+Enter for new line &middot; Ctrl/&#8984;K quick jump</p>
+          </form>
+        </div>
+
+        <!-- Sculptural Floating Prompt Chips (visible only on welcome) -->
+        <div class="prompt-pills-wrap" aria-label="Suggested prompts">
+          <button class="starter-card spot-card" data-spot type="button" data-prompt="Give me a concise tour of all 9 Gurukul Intelligence modules.">
+            <span class="pill-ico ico-blue" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
+            <span>All 9 modules</span>
+          </button>
+
+          <button class="starter-card spot-card" data-spot type="button" data-prompt="Walk me through a GI Class lesson flow on the 75-inch smart panel.">
+            <span class="pill-ico ico-blue" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </span>
+            <span>Inside a GI Class</span>
+          </button>
+
+          <button class="starter-card spot-card" data-spot type="button" data-prompt="How are GI Exam papers kept fair, varied, and sealed before exam day?">
+            <span class="pill-ico ico-violet" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <span>Sealed exam vault</span>
+          </button>
+
+          <button class="starter-card spot-card" data-spot type="button" data-prompt="How does GI Evaluation read handwriting while keeping teachers in charge?">
+            <span class="pill-ico ico-rose" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            </span>
+            <span>Teacher-led grading</span>
+          </button>
+
+          <button class="starter-card spot-card" data-spot type="button" data-prompt="Explain Vidya, Sadvidya, and Brahmavidya in Gurukul's philosophy.">
+            <span class="pill-ico ico-maroon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L3 8l9 5 9-5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+            </span>
+            <span>Vidya &middot; Sadvidya &middot; Brahmavidya</span>
+          </button>
+
+          <button class="starter-card spot-card" data-spot type="button" data-prompt="Are there any extra fees for GI, and which grades and subjects are covered?">
+            <span class="pill-ico ico-emerald" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+            </span>
+            <span>Fees &amp; admissions</span>
+          </button>
+        </div>
+
+        <!-- Daily Wisdom Card (Shikshapatri · Vachanamrut · Classic Quotes) -->
+        <div id="wisdomCard" class="wisdom-card" aria-label="Daily wisdom">
+          <div class="wisdom-head">
+            <span class="wisdom-kicker">
+              <span class="wisdom-dot" aria-hidden="true"></span>
+              <span id="wisdomLabel">Daily Wisdom</span>
+              <span class="wisdom-sep" aria-hidden="true">&middot;</span>
+              <span id="wisdomSource">Hitopade&#347;a</span>
+            </span>
+            <div class="wisdom-actions">
+              <button id="wisdomAskBtn" class="wisdom-action-btn" type="button" title="Explore this teaching with GI Desk">Explore &rarr;</button>
+              <button id="wisdomRefreshBtn" class="wisdom-icon-btn" type="button" aria-label="Next quote" title="Next wisdom quote">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <p id="wisdomVerse" class="wisdom-verse">विद्या ददाति विनयम्</p>
+          <p id="wisdomText" class="wisdom-text">&ldquo;Knowledge gives humility.&rdquo;</p>
+        </div>
+
+        <!-- Quiet Institutional Footer Strip (visible only on welcome) -->
+        <footer class="welcome-foot">
+          <span>Est. 1948</span>
+          <i aria-hidden="true">&middot;</i>
+          <span>Grades 3&ndash;9</span>
+          <i aria-hidden="true">&middot;</i>
+          <span>Teacher-Verified</span>
+          <i aria-hidden="true">&middot;</i>
+          <span>Zero Extra Fees</span>
+        </footer>
+      </div>
+
+      <!-- Claude Duet-style Live Visual Canvas Companion Pane -->
+      <aside id="duetCanvas" class="duet-canvas" aria-label="Live visual brief" aria-hidden="true">
+        <div class="canvas-head">
+          <div class="canvas-head-info">
+            <span class="canvas-live-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="canvasTitle">Live Canvas</strong>
+              <small id="canvasSubtitle">Interactive brief</small>
+            </div>
+          </div>
+          <button id="canvasCloseBtn" class="icon-btn" type="button" aria-label="Close live canvas" title="Close canvas (Esc)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div id="duetCanvasBody" class="duet-canvas-body">
+          <p class="canvas-empty">Ask about any GI module or Gurukul topic to inspect its live interactive brief here.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Quick Jump Command Palette -->
+  <div id="commandPalette" class="modal-backdrop cmd-backdrop" hidden aria-hidden="true">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick jump">
+      <div class="cmd-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input
+          id="cmdInput"
+          class="cmd-input"
+          type="search"
+          placeholder="Search topics or actions…"
+          autocomplete="off"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="cmdList"
+        />
+        <kbd class="kbd-hint">Esc</kbd>
+      </div>
+      <div id="cmdList" class="cmd-list" role="listbox" aria-label="Quick jump options"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;&darr;</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Select</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Sacred Journey Timeline Modal (1781 -> 2026) -->
+  <div id="timelineModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog timeline-dialog" role="dialog" aria-modal="true" aria-labelledby="timelineTitle">
+      <button id="timelineClose" class="modal-close" type="button" aria-label="Close timeline">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="modal-head">
+        <span class="modal-mark logo-tile" aria-hidden="true">
+          <img src="gi-logo.png" alt="Gurukul Intelligence" class="gi-logo-img" />
+        </span>
+        <div>
+          <h2 id="timelineTitle" class="modal-title">Heritage Timeline &middot; <span class="serif spec-text">1781&ndash;2026</span></h2>
+          <p class="modal-subtitle">From Chhapaiya to Rajkot to Gurukul Intelligence.</p>
+        </div>
+      </div>
+
+      <div id="timelineTrack" class="timeline-track" role="tablist" aria-label="Historical milestones"></div>
+      <div id="timelineStage" class="timeline-stage">
+        <span id="tlYear" class="tl-year spec-text">1781</span>
+        <h3 id="tlHeading" class="tl-heading"></h3>
+        <p id="tlBody" class="tl-body"></p>
+        <button id="tlAskBtn" class="btn btn-primary btn-sm" type="button">Ask GI Desk about this &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible Preferences Modal -->
+  <div id="settingsModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-describedby="settingsDesc">
+      <button id="settingsClose" class="modal-close" type="button" aria-label="Close preferences">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <div class="modal-head">
+        <span class="modal-mark logo-tile" aria-hidden="true">
+          <img src="gi-logo.png" alt="Gurukul Intelligence" class="gi-logo-img" />
+        </span>
+        <div>
+          <h2 id="settingsTitle" class="modal-title">Preferences</h2>
+          <p id="settingsDesc" class="modal-subtitle">Manage how GI Desk responds and optional custom settings.</p>
+        </div>
+      </div>
+
+      <div class="settings-form">
+        <div class="field">
+          <label for="apiProvider">Response Engine</label>
+          <select id="apiProvider">
+            <option value="local">Built-in Gurukul Knowledge</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI</option>
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="custom">Custom (OpenAI-compatible)</option>
+          </select>
+        </div>
+
+        <div class="field" id="endpointGroup" hidden>
+          <label for="apiEndpoint">Custom Endpoint URL</label>
+          <input id="apiEndpoint" type="url" placeholder="https://api.example.com/v1/chat/completions" autocomplete="off" />
+        </div>
+
+        <div class="field" id="modelGroup">
+          <label for="apiModel">Model</label>
+          <input id="apiModel" type="text" placeholder="e.g. default model" autocomplete="off" />
+        </div>
+
+        <div class="field" id="apiKeyGroup">
+          <label for="apiKey">API Key</label>
+          <input id="apiKey" type="password" placeholder="Paste your key here" autocomplete="off" />
+          <p class="field-hint">Stored in <code>sessionStorage</code> only — never committed, logged, or sent anywhere except your selected provider.</p>
+        </div>
+
+        <div id="apiTestStatus" class="api-test-status" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button id="testApiBtn" class="btn btn-ghost btn-sm" type="button">Test connection</button>
+          <button id="resetSettingsBtn" class="btn btn-ghost btn-sm" type="button">Reset</button>
+        </div>
+        <button id="saveSettingsBtn" class="btn btn-primary btn-sm" type="button">Save settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Magnetic Spectral Cursor (desktop fine-pointer only) -->
+  <div id="giCursorDot" class="gi-cursor-dot" aria-hidden="true"></div>
+  <div id="giCursorRing" class="gi-cursor-ring" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
