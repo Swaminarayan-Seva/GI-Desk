@@ -2181,10 +2181,11 @@ Choose any topic below to explore further.`,
     const saved = storageGet(window.localStorage, 'gi-chat-theme');
     apply(saved === 'dark' || saved === 'light' ? saved : 'light');
 
-    el.themeToggle?.addEventListener('click', () => {
+    el.themeToggle?.addEventListener('click', (e) => {
       const next = root.classList.contains('gx-dark') ? 'light' : 'dark';
       apply(next);
       storageSet(window.localStorage, 'gi-chat-theme', next);
+      window.__giBgPulse?.(e?.clientX, e?.clientY);
     });
   };
 
@@ -2631,13 +2632,16 @@ Choose any topic below to explore further.`,
     };
 
     const tick = () => {
-      ringX += (targetX - ringX) * 0.2;
-      ringY += (targetY - ringY) * 0.2;
+      ringX += (targetX - ringX) * 0.46;
+      ringY += (targetY - ringY) * 0.46;
       ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
 
-      if (Math.abs(targetX - ringX) > 0.1 || Math.abs(targetY - ringY) > 0.1) {
+      if (Math.abs(targetX - ringX) > 0.08 || Math.abs(targetY - ringY) > 0.08) {
         rafId = window.requestAnimationFrame(tick);
       } else {
+        ringX = targetX;
+        ringY = targetY;
+        ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
         rafId = null;
       }
     };
@@ -2694,9 +2698,47 @@ Choose any topic below to explore further.`,
     let nodes = [];
     let links = [];
     let stars = [];
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    const shockwaves = [];
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, px: -999, py: -999, active: false };
     const rnd = (a, b) => a + Math.random() * (b - a);
     const tau = Math.PI * 2;
+
+    const triggerBgPulse = (originX, originY) => {
+      const pulseEl = qs('.studio-pulse');
+      if (pulseEl && !prefersReducedMotion()) {
+        if (typeof originX === 'number' && typeof originY === 'number') {
+          pulseEl.style.left = `${originX}px`;
+          pulseEl.style.top = `${originY}px`;
+        } else {
+          pulseEl.style.left = '50%';
+          pulseEl.style.top = '50%';
+        }
+        pulseEl.classList.remove('is-pulsing');
+        void pulseEl.offsetWidth;
+        pulseEl.classList.add('is-pulsing');
+      }
+      if (!prefersReducedMotion()) {
+        shockwaves.push({
+          x: typeof originX === 'number' ? originX : W * 0.5,
+          y: typeof originY === 'number' ? originY : H * 0.45,
+          born: clock,
+          maxR: Math.hypot(W, H) * 0.62,
+          side: Math.random() > 0.5 ? 1 : -1
+        });
+      }
+    };
+    window.__giBgPulse = triggerBgPulse;
+
+    const sampleTracePoint = (tr, dist) => {
+      const clamped = ((dist % tr.total) + tr.total) % tr.total;
+      const k = tr.lengths.findIndex((l) => l >= clamped);
+      if (k < 0) return null;
+      const prev = k === 0 ? 0 : tr.lengths[k - 1];
+      const f = (clamped - prev) / (tr.lengths[k] - prev || 1);
+      const a = tr.points[k];
+      const b = tr.points[k + 1];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+    };
 
     const makeTrace = (points, i, side) => {
       const lengths = [];
@@ -2705,7 +2747,7 @@ Choose any topic below to explore further.`,
         total += Math.hypot(points[j][0] - points[j - 1][0], points[j][1] - points[j - 1][1]);
         lengths.push(total);
       }
-      return { points, lengths, total, phase: rnd(0, 1), speed: rnd(28, 64), side, i };
+      return { points, lengths, total, phase: rnd(0, 1), speed: rnd(30, 68), side, i };
     };
 
     const line = (p) => {
@@ -2719,40 +2761,44 @@ Choose any topic below to explore further.`,
       const from = side < 0 ? [255, 158, 9] : [185, 70, 255];
       const to = side < 0 ? [247, 45, 149] : [55, 116, 255];
       const rgb = from.map((v, i) => Math.round(v + (to[i] - v) * m));
-      const alpha = isDark ? a : a * 0.72;
+      const alpha = isDark ? a : a * 0.78;
       return `rgba(${rgb.join(',')},${alpha})`;
     };
 
     const drawTrace = (t, tr) => {
-      ctx.lineWidth = tr.i % 5 === 0 ? 1.35 : 0.75;
-      ctx.strokeStyle = color(tr.side, tr.i % 5 === 0 ? 0.27 : 0.14, tr.i / 17);
+      ctx.lineWidth = tr.i % 5 === 0 ? 1.45 : 0.8;
+      ctx.strokeStyle = color(tr.side, tr.i % 5 === 0 ? 0.3 : 0.16, tr.i / 17);
       line(tr.points);
       const end = tr.points[tr.points.length - 1];
-      ctx.strokeStyle = color(tr.side, 0.4, tr.i / 17);
-      ctx.lineWidth = 0.8;
-      ctx.strokeRect(end[0] - 2, end[1] - 2, 4, 4);
+      ctx.strokeStyle = color(tr.side, 0.44, tr.i / 17);
+      ctx.lineWidth = 0.85;
+      ctx.strokeRect(end[0] - 2.2, end[1] - 2.2, 4.4, 4.4);
 
-      const pos = (tr.phase * tr.total + t * tr.speed) % tr.total;
-      const k = tr.lengths.findIndex((l) => l >= pos);
-      if (k < 0) return;
-      const prev = k === 0 ? 0 : tr.lengths[k - 1];
-      const f = (pos - prev) / (tr.lengths[k] - prev || 1);
-      const a = tr.points[k];
-      const b = tr.points[k + 1];
-      const x = a[0] + (b[0] - a[0]) * f;
-      const y = a[1] + (b[1] - a[1]) * f;
-      ctx.shadowColor = color(tr.side, 0.95, tr.i / 17);
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = color(tr.side, 0.92, tr.i / 17);
+      const headDist = tr.phase * tr.total + t * tr.speed;
+      // Glowing comet trail behind the pulse head
+      for (let s = 4; s >= 1; s -= 1) {
+        const pt = sampleTracePoint(tr, headDist - s * 8);
+        if (!pt) continue;
+        ctx.fillStyle = color(tr.side, (0.48 - s * 0.1), tr.i / 17);
+        ctx.beginPath();
+        ctx.arc(pt[0], pt[1], 1.55 - s * 0.22, 0, tau);
+        ctx.fill();
+      }
+
+      const head = sampleTracePoint(tr, headDist);
+      if (!head) return;
+      ctx.shadowColor = color(tr.side, 0.98, tr.i / 17);
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = color(tr.side, 0.96, tr.i / 17);
       ctx.beginPath();
-      ctx.arc(x, y, 1.6, 0, tau);
+      ctx.arc(head[0], head[1], 1.85, 0, tau);
       ctx.fill();
       ctx.shadowBlur = 0;
     };
 
     const ring = (x, y, r, t, side) => {
-      ctx.lineWidth = 0.8;
-      ctx.strokeStyle = color(side, 0.13);
+      ctx.lineWidth = 0.85;
+      ctx.strokeStyle = color(side, 0.15);
       ctx.beginPath();
       ctx.arc(x, y, r, 0, tau);
       ctx.stroke();
@@ -2764,48 +2810,124 @@ Choose any topic below to explore further.`,
       ctx.setLineDash([]);
 
       for (let j = 0; j < 4; j += 1) {
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = color(side, 0.27);
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = color(side, 0.3);
         ctx.beginPath();
-        ctx.arc(x, y, r * 1.06, t * 0.11 + (j * tau) / 4, t * 0.11 + (j * tau) / 4 + 0.65);
+        ctx.arc(x, y, r * 1.06, t * 0.14 + (j * tau) / 4, t * 0.14 + (j * tau) / 4 + 0.68);
         ctx.stroke();
       }
       ctx.beginPath();
-      ctx.strokeStyle = color(side, 0.11);
-      ctx.arc(x, y, r * 0.62, -t * 0.18, -t * 0.18 + 2.7);
+      ctx.strokeStyle = color(side, 0.13);
+      ctx.arc(x, y, r * 0.62, -t * 0.22, -t * 0.22 + 2.7);
+      ctx.stroke();
+
+      // Gentle sonar ring expanding outward
+      const sonarPhase = ((t * 0.22 + (side > 0 ? 0.5 : 0)) % 1);
+      const sonarR = r * (0.45 + sonarPhase * 1.08);
+      const sonarA = (1 - sonarPhase) * 0.18;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = color(side, sonarA, sonarPhase);
+      ctx.beginPath();
+      ctx.arc(x, y, sonarR, 0, tau);
       ctx.stroke();
     };
 
     const draw = (t) => {
       ctx.clearRect(0, 0, W, H);
+
+      // Subtle diagonal spectral light sweep every ~11s
+      const sweepPhase = (t % 11) / 11;
+      if (sweepPhase < 0.42) {
+        const p = sweepPhase / 0.42;
+        const sx = -W * 0.35 + p * W * 1.7;
+        const isDark = root.classList.contains('gx-dark');
+        const grad = ctx.createLinearGradient(sx - 180, 0, sx + 180, H * 0.45);
+        grad.addColorStop(0, 'rgba(155, 63, 214, 0)');
+        grad.addColorStop(0.5, isDark ? 'rgba(185, 110, 255, 0.055)' : 'rgba(155, 63, 214, 0.045)');
+        grad.addColorStop(1, 'rgba(10, 124, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
       ring(W * 0.025, H * 0.07, Math.min(W, H) * 0.21, t, -1);
       ring(W * 0.975, H * 0.92, Math.min(W, H) * 0.23, t, 1);
       for (const tr of traces) drawTrace(t, tr);
 
-      const shiftX = pointer.x * 7;
-      const shiftY = pointer.y * 7;
+      // Active click / transition shockwaves
+      for (let w = shockwaves.length - 1; w >= 0; w -= 1) {
+        const sw = shockwaves[w];
+        const age = t - sw.born;
+        if (age > 1.35) {
+          shockwaves.splice(w, 1);
+          continue;
+        }
+        const prog = age / 1.35;
+        const ease = 1 - Math.pow(1 - prog, 3);
+        const rad = sw.maxR * ease;
+        ctx.lineWidth = 1.6 * (1 - prog) + 0.4;
+        ctx.strokeStyle = color(sw.side, (1 - prog) * 0.36, prog);
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, rad, 0, tau);
+        ctx.stroke();
+      }
+
+      const shiftX = pointer.x * 8;
+      const shiftY = pointer.y * 8;
       for (const [i, j, d] of links) {
         const a = nodes[i];
         const b = nodes[j];
-        ctx.strokeStyle = color(a.side, 0.1 * (1 - d / 180), a.y / H);
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = color(a.side, 0.12 * (1 - d / 180), a.y / H);
+        ctx.lineWidth = 0.85;
         line([
           [a.x + shiftX, a.y + shiftY],
           [b.x + shiftX, b.y + shiftY]
         ]);
       }
       for (const n of nodes) {
-        const alpha = 0.25 + 0.2 * Math.sin(t * 0.9 + n.p);
+        const nx = n.x + shiftX;
+        const ny = n.y + shiftY;
+        let boost = 0;
+
+        if (pointer.active) {
+          const pd = Math.hypot(nx - pointer.px, ny - pointer.py);
+          if (pd < 185) {
+            boost = (1 - pd / 185) * 0.65;
+            ctx.strokeStyle = color(n.side, boost * 0.42, n.y / H);
+            ctx.lineWidth = 0.8;
+            line([
+              [nx, ny],
+              [pointer.px, pointer.py]
+            ]);
+          }
+        }
+
+        // Light up nodes as a shockwave ring sweeps past them
+        for (const sw of shockwaves) {
+          const age = t - sw.born;
+          const prog = Math.min(1, age / 1.35);
+          const rad = sw.maxR * (1 - Math.pow(1 - prog, 3));
+          const dist = Math.hypot(nx - sw.x, ny - sw.y);
+          if (Math.abs(dist - rad) < 42) {
+            boost = Math.max(boost, (1 - Math.abs(dist - rad) / 42) * (1 - prog) * 0.8);
+          }
+        }
+
+        const alpha = Math.min(1, 0.27 + 0.2 * Math.sin(t * 1.05 + n.p) + boost);
+        if (boost > 0.15) {
+          ctx.shadowColor = color(n.side, 0.9, n.y / H);
+          ctx.shadowBlur = 10 * boost;
+        }
         ctx.fillStyle = color(n.side, alpha, n.y / H);
         ctx.beginPath();
-        ctx.arc(n.x + shiftX, n.y + shiftY, n.r, 0, tau);
+        ctx.arc(nx, ny, n.r + boost * 1.6, 0, tau);
         ctx.fill();
+        ctx.shadowBlur = 0;
       }
       const isDark = root.classList.contains('gx-dark');
       const starRgb = isDark ? '222,175,255' : '155,63,214';
       for (const s of stars) {
         const fade = Math.min(1, Math.abs(s.x - W / 2) / (W * 0.48) + Math.abs(s.y - H / 2) / (H * 0.7));
-        ctx.fillStyle = `rgba(${starRgb},${(0.035 + 0.07 * (1 + Math.sin(t * 0.7 + s.p))) * fade * (isDark ? 1 : 0.65)})`;
+        ctx.fillStyle = `rgba(${starRgb},${(0.04 + 0.08 * (1 + Math.sin(t * 0.8 + s.p))) * fade * (isDark ? 1 : 0.7)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, tau);
         ctx.fill();
@@ -2899,9 +3021,15 @@ Choose any topic below to explore further.`,
         if (!W || !H) return;
         pointer.tx = e.clientX / W - 0.5;
         pointer.ty = e.clientY / H - 0.5;
+        pointer.px = e.clientX;
+        pointer.py = e.clientY;
+        pointer.active = true;
       },
       { passive: true }
     );
+    document.addEventListener('pointerleave', () => {
+      pointer.active = false;
+    });
     document.addEventListener('visibilitychange', reset);
     reducedMotionQuery.addEventListener?.('change', reset);
     resize();
@@ -2943,6 +3071,7 @@ Choose any topic below to explore further.`,
       r.style.top = `${e.clientY}px`;
       document.body.appendChild(r);
       window.setTimeout(() => r.remove(), 950);
+      window.__giBgPulse?.(e.clientX, e.clientY);
     });
   };
 

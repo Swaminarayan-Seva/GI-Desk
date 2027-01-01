@@ -362,52 +362,131 @@ html.gx-dark .sidebar-backdrop { background: rgba(0, 0, 0, 0.56); }
 .studio-bg {
   position: absolute; inset: 0; isolation: isolate; overflow: hidden; pointer-events: none; z-index: 0;
   background:
-    radial-gradient(ellipse at 0% 15%, rgba(255, 155, 0, 0.14) 0%, transparent 42%),
-    radial-gradient(ellipse at 13% 88%, rgba(255, 40, 127, 0.11) 0%, transparent 40%),
-    radial-gradient(ellipse at 100% 18%, rgba(174, 85, 255, 0.13) 0%, transparent 43%),
-    radial-gradient(ellipse at 95% 95%, rgba(52, 124, 247, 0.13) 0%, transparent 42%),
+    radial-gradient(ellipse at 0% 15%, rgba(255, 155, 0, 0.16) 0%, transparent 44%),
+    radial-gradient(ellipse at 13% 88%, rgba(255, 40, 127, 0.13) 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 18%, rgba(174, 85, 255, 0.15) 0%, transparent 45%),
+    radial-gradient(ellipse at 95% 95%, rgba(52, 124, 247, 0.15) 0%, transparent 44%),
     radial-gradient(ellipse at 50% 42%, #ffffff 0%, #faf9f7 69%);
+  transition: background 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 html.gx-dark .studio-bg {
   background:
-    radial-gradient(ellipse at 0% 15%, #572213 0%, transparent 42%),
-    radial-gradient(ellipse at 13% 88%, #541647 0%, transparent 40%),
-    radial-gradient(ellipse at 100% 18%, #31205e 0%, transparent 43%),
-    radial-gradient(ellipse at 95% 95%, #101e62 0%, transparent 42%),
+    radial-gradient(ellipse at 0% 15%, #572213 0%, transparent 44%),
+    radial-gradient(ellipse at 13% 88%, #541647 0%, transparent 42%),
+    radial-gradient(ellipse at 100% 18%, #31205e 0%, transparent 45%),
+    radial-gradient(ellipse at 95% 95%, #101e62 0%, transparent 44%),
     radial-gradient(ellipse at 50% 42%, #181124 0%, #0a0814 69%);
 }
 .studio-bg::before {
   content: ""; position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(155, 63, 214, 0.055) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(155, 63, 214, 0.055) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(155, 63, 214, 0.06) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(155, 63, 214, 0.06) 1px, transparent 1px);
   background-size: 45px 45px;
-  mask-image: radial-gradient(ellipse at center, transparent 12%, black 90%);
-  -webkit-mask-image: radial-gradient(ellipse at center, transparent 12%, black 90%);
+  mask-image: radial-gradient(ellipse at center, transparent 10%, black 88%);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 10%, black 88%);
+  transition: opacity 0.6s ease, background-image 0.6s ease;
+  animation: gi-grid-drift 28s linear infinite;
 }
 html.gx-dark .studio-bg::before {
-  background-image: linear-gradient(#b889dc14 1px, transparent 1px),
-                    linear-gradient(90deg, #b889dc14 1px, transparent 1px);
+  background-image: linear-gradient(#b889dc18 1px, transparent 1px),
+                    linear-gradient(90deg, #b889dc18 1px, transparent 1px);
 }
+.app-shell.has-messages .studio-bg::before { opacity: 0.45; }
+
+@keyframes gi-grid-drift {
+  0%   { background-position: 0 0, 0 0; }
+  100% { background-position: 45px 45px, 45px 45px; }
+}
+
+/* Flowing Aurora Spectral Ribbon */
+.studio-aurora {
+  position: absolute; inset: -28%; pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 32% at 26% 34%, rgba(10, 124, 255, 0.14), transparent 68%),
+    radial-gradient(ellipse 42% 30% at 74% 38%, rgba(155, 63, 214, 0.15), transparent 68%),
+    radial-gradient(ellipse 44% 28% at 52% 72%, rgba(232, 32, 78, 0.11), transparent 70%),
+    radial-gradient(ellipse 38% 26% at 38% 66%, rgba(229, 115, 0, 0.10), transparent 68%);
+  filter: blur(48px) saturate(1.18);
+  opacity: 0.78;
+  transform-origin: center;
+  animation: gi-aurora-sweep 20s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+  transition: opacity 0.7s ease;
+}
+html.gx-dark .studio-aurora {
+  opacity: 0.56;
+  filter: blur(56px) saturate(1.3);
+}
+.app-shell.has-messages .studio-aurora { opacity: 0.34; }
+html.gx-dark .app-shell.has-messages .studio-aurora { opacity: 0.28; }
+
+@keyframes gi-aurora-sweep {
+  0%   { transform: translate3d(-4%, -2%, 0) rotate(-6deg) scale(1); }
+  50%  { transform: translate3d(3%, 4%, 0) rotate(4deg) scale(1.09); }
+  100% { transform: translate3d(-2%, 6%, 0) rotate(11deg) scale(1.03); }
+}
+
+/* Transition wave triggered on theme switch or send */
+.studio-pulse {
+  position: absolute; left: 50%; top: 50%;
+  width: 24vmax; height: 24vmax; border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(155, 63, 214, 0.24) 0%, rgba(10, 124, 255, 0.14) 36%, rgba(232, 32, 78, 0.08) 62%, transparent 76%);
+  opacity: 0; pointer-events: none;
+}
+.studio-pulse.is-pulsing {
+  animation: gi-bg-pulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes gi-bg-pulse {
+  0%   { transform: translate(-50%, -50%) scale(0.15); opacity: 0.9; }
+  60%  { opacity: 0.42; }
+  100% { transform: translate(-50%, -50%) scale(5.6); opacity: 0; }
+}
+
 .studio-glow {
-  position: absolute; width: 38vw; height: 38vw; border-radius: 50%;
-  filter: blur(90px); opacity: 0.14;
-  animation: gi-studio-glow 12s ease-in-out infinite alternate;
+  position: absolute; width: 40vw; height: 40vw; border-radius: 50%;
+  filter: blur(88px); opacity: 0.17;
+  will-change: transform, opacity;
+  animation: gi-studio-glow 14s ease-in-out infinite alternate;
+  transition: opacity 0.6s ease;
 }
-html.gx-dark .studio-glow { opacity: 0.17; }
-.studio-glow.orange { background: #ff9b00; top: -22%; left: -15%; }
-.studio-glow.pink { background: #ff287f; bottom: -32%; left: -13%; animation-delay: -3s; }
-.studio-glow.purple { background: #ae55ff; top: -31%; right: -12%; animation-delay: -5s; }
-.studio-glow.blue { background: #347cf7; bottom: -34%; right: -15%; animation-delay: -8s; }
+html.gx-dark .studio-glow { opacity: 0.22; }
+.app-shell.has-messages .studio-glow { opacity: 0.09; }
+html.gx-dark .app-shell.has-messages .studio-glow { opacity: 0.13; }
+.studio-glow.orange { background: #ff9b00; top: -22%; left: -15%; animation-name: gi-studio-glow-a; }
+.studio-glow.pink { background: #ff287f; bottom: -32%; left: -13%; animation-name: gi-studio-glow-b; animation-delay: -3.5s; }
+.studio-glow.purple { background: #ae55ff; top: -31%; right: -12%; animation-name: gi-studio-glow-c; animation-delay: -6s; }
+.studio-glow.blue { background: #347cf7; bottom: -34%; right: -15%; animation-name: gi-studio-glow-d; animation-delay: -9s; }
 @keyframes gi-studio-glow {
   to { transform: translate(8vw, 8vh) scale(1.18); opacity: 0.23; }
 }
+@keyframes gi-studio-glow-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(9vw, 6vh, 0) scale(1.16); }
+  100% { transform: translate3d(4vw, 12vh, 0) scale(1.06); }
+}
+@keyframes gi-studio-glow-b {
+  0%   { transform: translate3d(0, 0, 0) scale(1.02); }
+  50%  { transform: translate3d(10vw, -8vh, 0) scale(1.18); }
+  100% { transform: translate3d(5vw, -3vh, 0) scale(0.96); }
+}
+@keyframes gi-studio-glow-c {
+  0%   { transform: translate3d(0, 0, 0) scale(0.98); }
+  50%  { transform: translate3d(-9vw, 7vh, 0) scale(1.16); }
+  100% { transform: translate3d(-4vw, 12vh, 0) scale(1.05); }
+}
+@keyframes gi-studio-glow-d {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04); }
+  50%  { transform: translate3d(-10vw, -7vh, 0) scale(1.2); }
+  100% { transform: translate3d(-5vw, -2vh, 0) scale(0.95); }
+}
 #neural-canvas {
   position: absolute; width: 100%; height: 100%; inset: 0; display: block;
-  opacity: 0.72; transition: opacity 0.45s var(--ease);
+  opacity: 0.84; transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 html.gx-dark #neural-canvas { opacity: 1; }
 .app-shell.has-messages #neural-canvas { opacity: 0.42; }
-html.gx-dark .app-shell.has-messages #neural-canvas { opacity: 0.65; }
+html.gx-dark .app-shell.has-messages #neural-canvas { opacity: 0.62; }
 
 /* Architectural Dot-Grid Mesh + Sacred Geometry Lotus + Floating Motes */
 .ambient-mesh {
@@ -1411,7 +1490,7 @@ html.gx-dark .welcome-mark {
     background: var(--spec);
     box-shadow: 0 0 10px rgba(155, 63, 214, 0.55);
     opacity: 1;
-    transition: opacity 0.18s var(--ease), width 0.2s var(--ease), height 0.2s var(--ease), margin 0.2s var(--ease), border-radius 0.2s var(--ease), background 0.2s var(--ease);
+    transition: opacity 0.1s var(--ease), width 0.12s var(--ease), height 0.12s var(--ease), margin 0.12s var(--ease), border-radius 0.12s var(--ease), background 0.12s var(--ease);
   }
 
   html.has-custom-cursor .gi-cursor-ring {
@@ -1422,7 +1501,7 @@ html.gx-dark .welcome-mark {
     background: rgba(155, 63, 214, 0.04);
     backdrop-filter: blur(1px);
     opacity: 1;
-    transition: opacity 0.2s var(--ease), width 0.26s var(--ease-spring), height 0.26s var(--ease-spring), margin 0.26s var(--ease-spring), border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+    transition: opacity 0.12s var(--ease), width 0.14s var(--ease-spring), height 0.14s var(--ease-spring), margin 0.14s var(--ease-spring), border-color 0.12s var(--ease), background-color 0.12s var(--ease);
   }
 
   html.gx-dark.has-custom-cursor .gi-cursor-ring {
@@ -1475,6 +1554,7 @@ html.gx-dark .welcome-mark {
 
 @media (prefers-reduced-motion: reduce) {
   .gi-cursor-dot, .gi-cursor-ring { display: none !important; }
+  .studio-aurora, .studio-bg::before, .studio-glow, .studio-pulse { animation: none !important; }
 }
 
 @media print {
