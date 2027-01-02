@@ -2747,7 +2747,7 @@ Choose any topic below to explore further.`,
         total += Math.hypot(points[j][0] - points[j - 1][0], points[j][1] - points[j - 1][1]);
         lengths.push(total);
       }
-      return { points, lengths, total, phase: rnd(0, 1), speed: rnd(30, 68), side, i };
+      return { points, lengths, total, phase: rnd(0, 1), speed: rnd(46, 96), side, i };
     };
 
     const line = (p) => {
@@ -2835,15 +2835,15 @@ Choose any topic below to explore further.`,
     const draw = (t) => {
       ctx.clearRect(0, 0, W, H);
 
-      // Subtle diagonal spectral light sweep every ~11s
-      const sweepPhase = (t % 11) / 11;
-      if (sweepPhase < 0.42) {
-        const p = sweepPhase / 0.42;
+      // Subtle diagonal spectral light sweep every ~7s
+      const sweepPhase = (t % 7) / 7;
+      if (sweepPhase < 0.48) {
+        const p = sweepPhase / 0.48;
         const sx = -W * 0.35 + p * W * 1.7;
         const isDark = root.classList.contains('gx-dark');
-        const grad = ctx.createLinearGradient(sx - 180, 0, sx + 180, H * 0.45);
+        const grad = ctx.createLinearGradient(sx - 220, 0, sx + 220, H * 0.5);
         grad.addColorStop(0, 'rgba(155, 63, 214, 0)');
-        grad.addColorStop(0.5, isDark ? 'rgba(185, 110, 255, 0.055)' : 'rgba(155, 63, 214, 0.045)');
+        grad.addColorStop(0.5, isDark ? 'rgba(195, 120, 255, 0.11)' : 'rgba(155, 63, 214, 0.095)');
         grad.addColorStop(1, 'rgba(10, 124, 255, 0)');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
@@ -2926,10 +2926,14 @@ Choose any topic below to explore further.`,
       const isDark = root.classList.contains('gx-dark');
       const starRgb = isDark ? '222,175,255' : '155,63,214';
       for (const s of stars) {
-        const fade = Math.min(1, Math.abs(s.x - W / 2) / (W * 0.48) + Math.abs(s.y - H / 2) / (H * 0.7));
-        ctx.fillStyle = `rgba(${starRgb},${(0.04 + 0.08 * (1 + Math.sin(t * 0.8 + s.p))) * fade * (isDark ? 1 : 0.7)})`;
+        // Gentle orbital drift across the whole canvas
+        const sx = (s.x + t * s.vx + W * 2) % W;
+        const sy = (s.y + t * s.vy + H * 2) % H;
+        const fade = Math.min(1, 0.32 + Math.abs(sx - W / 2) / (W * 0.55) + Math.abs(sy - H / 2) / (H * 0.78));
+        const pulse = 0.08 + 0.14 * (1 + Math.sin(t * 1.15 + s.p));
+        ctx.fillStyle = `rgba(${starRgb},${pulse * fade * (isDark ? 1 : 0.85)})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, tau);
+        ctx.arc(sx, sy, s.r, 0, tau);
         ctx.fill();
       }
     };
@@ -2987,8 +2991,15 @@ Choose any topic below to explore further.`,
           }
         }
       }
-      for (let i = 0; i < 60; i += 1) {
-        stars.push({ x: rnd(0, W), y: rnd(0, H), p: rnd(0, tau), r: rnd(0.4, 1.3) });
+      for (let i = 0; i < 84; i += 1) {
+        stars.push({
+          x: rnd(0, W),
+          y: rnd(0, H),
+          p: rnd(0, tau),
+          r: rnd(0.8, 2.2),
+          vx: rnd(-12, 12),
+          vy: rnd(-10, -3)
+        });
       }
       draw(clock);
     };
